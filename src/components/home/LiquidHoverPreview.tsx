@@ -247,7 +247,7 @@ const LiquidHoverPreview = () => {
           />
           , a Markdown editor for Mac that keeps your files on disk.
         </p>
-        <p>
+        <p hidden>
           Get my <SelectionBadge color="amber">résumé</SelectionBadge>{" "}
           <Link href={"/resume"}>
             <HoverTrigger
