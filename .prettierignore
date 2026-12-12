@@ -1,0 +1,7 @@
+node_modules
+work
+.next
+src/generated
+public
+package-lock.json
+next-env.d.ts

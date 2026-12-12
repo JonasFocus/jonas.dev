@@ -1,55 +1,78 @@
-import type { NextConfig } from 'next';
-
-const isDev = process.env.NODE_ENV === 'development';
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseOrigin = supabaseUrl ? new URL(supabaseUrl).origin : '';
-const supabaseRealtimeOrigin = supabaseOrigin.replace(/^http/, 'ws');
-
-const contentSecurityPolicy = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self'",
-  `connect-src 'self' ${supabaseOrigin} ${supabaseRealtimeOrigin}`.trim(),
-  "frame-ancestors 'none'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  ...(isDev ? [] : ['upgrade-insecure-requests']),
-].join('; ');
-
-const productionOnlyHeaders = isDev
-  ? []
-  : [
-      {
-        key: 'Strict-Transport-Security',
-        value: 'max-age=63072000; includeSubDomains; preload',
-      },
-    ];
+import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  devIndicators: false,
-  turbopack: { root: process.cwd() },
-  outputFileTracingRoot: process.cwd(),
   poweredByHeader: false,
+  async redirects() {
+    return [
+      {
+        source: "/admin/:path*",
+        destination: "https://krevo.io/admin/:path*",
+        permanent: false,
+      },
+      {
+        source: "/privacy",
+        destination: "https://krevo.io/privacy",
+        permanent: false,
+      },
+      { source: "/new", destination: "https://krevo.io", permanent: false },
+      {
+        source: "/services",
+        destination: "https://krevo.io/#services",
+        permanent: false,
+      },
+      {
+        source: "/pricing",
+        destination: "https://krevo.io/#pricing",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {
-        source: '/:path*',
+        source: "/:path*",
         headers: [
-          { key: 'Content-Security-Policy', value: contentSecurityPolicy },
-          ...productionOnlyHeaders,
-          { key: 'X-Content-Type-Options', value: 'nosniff' },
-          { key: 'X-Frame-Options', value: 'DENY' },
-          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           {
-            key: 'Permissions-Policy',
-            value: 'camera=(), microphone=(), geolocation=()',
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
           },
         ],
       },
     ];
+  },
+
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "i.scdn.co",
+        pathname: "/image/**",
+      },
+      {
+        protocol: "https",
+        hostname: "*.public.blob.vercel-storage.com",
+      },
+      { protocol: "https", hostname: "api.dicebear.com" },
+    ],
+  },
+
+  experimental: {
+    inlineCss: true,
+  },
+
+  cacheComponents: true,
+  partialPrefetching: true,
+
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
   },
 };
 

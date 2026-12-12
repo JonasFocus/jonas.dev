@@ -1,0 +1,93 @@
+import { test, expect } from "@playwright/test";
+
+for (const width of [360, 1440]) {
+  test(`portfolio navigation and profile at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 890 });
+    await page.goto("/");
+    await expect(
+      page.getByRole("heading", { name: "Jonas Bubela", exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByText("Austin, TX", { exact: true }).filter({ visible: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByText("Get in touch", { exact: true }).first(),
+    ).toHaveAttribute("href", "https://krevo.io/#contact");
+    await expect(page.locator("body")).not.toContainText(
+      /Mohan|igmoni|Bengaluru/,
+    );
+    await expect(
+      page.locator('img[src="/assets/austin.svg"]').first(),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    await expect(
+      page.getByRole("img", { name: "Jonas Bubela", exact: true }),
+    ).toHaveAttribute("src", /jonas.jpeg/);
+    await page.getByRole("button", { name: "Switch avatar" }).click();
+    await expect(
+      page.getByRole("img", { name: "JB monogram" }),
+    ).toHaveAttribute("src", /jb.svg/);
+    const theme = await page.locator("html").getAttribute("class");
+    await page.getByRole("button", { name: /toggle theme/i }).click();
+    await expect(page.locator("html")).not.toHaveAttribute("class", theme!);
+    await page
+      .getByRole("navigation", { name: "Main navigation" })
+      .getByRole("link", { name: "Projects" })
+      .click();
+    await expect(page).toHaveURL(/\/projects$/);
+    for (const slug of ["krevo", "line", "chartme"])
+      await expect(
+        page.locator(`a[href="/projects/${slug}"]`).first(),
+      ).toBeAttached();
+  });
+}
+test("portfolio routes, feed, downloadable resume and CRM handoff", async ({
+  request,
+}) => {
+  for (const path of [
+    "projects",
+    "projects/krevo",
+    "projects/line",
+    "projects/chartme",
+    "blog",
+    "blog/retrying-a-project-inquiry",
+    "blog/files-on-disk",
+    "designs",
+    "side-quests",
+    "books",
+    "gears",
+    "movies",
+    "setup",
+    "work",
+    "resume",
+    "contact",
+    "sponsor",
+    "sponsor/claim",
+    "testimonials",
+    "llms.txt",
+    "sitemap.xml",
+    "robots.txt",
+    "assets/resume.pdf",
+    "meta/og-img.png",
+  ]) {
+    const res = await request.get("/" + path);
+    expect(res.status(), path).toBe(200);
+  }
+  const feed = await request.get("/blog/feed.xml");
+  expect(await feed.text()).toContain(
+    "https://www.jonasinfocus.com/blog/files-on-disk",
+  );
+  for (const [path, to] of [
+    ["/admin/login", "/admin/login"],
+    ["/privacy", "/privacy"],
+    ["/new", "/"],
+  ]) {
+    const res = await request.get(path, { maxRedirects: 0 });
+    expect(new URL(res.headers().location).href).toBe("https://krevo.io" + to);
+  }
+  expect((await request.post("/api/requests")).status()).toBe(404);
+  expect((await request.post("/api/sponsor/checkout")).status()).toBe(503);
+  expect((await request.get("/api/spotify/callback")).status()).toBe(404);
+});

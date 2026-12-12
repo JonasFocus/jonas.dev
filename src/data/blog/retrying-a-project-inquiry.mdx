@@ -1,0 +1,22 @@
+---
+title: "What happens when you press Send twice?"
+desc: "How Krevo handles a lost connection between saving a project inquiry and showing a confirmation."
+image: "/projects/krevo.png"
+tags: ["PostgreSQL", "Next.js"]
+date: "2026-12-12"
+isPublished: true
+---
+
+## The gap after a save
+
+A visitor submits a brief on a phone. The database saves it, then the connection drops before a confirmation comes back. From the visitor’s perspective the button did nothing. Trying again is the natural thing to do.
+
+## Give the attempt a name
+
+In Krevo the form generates an identifier before sending a request. A retry carries that same identifier. The server also calculates a fingerprint of the normalized fields.
+
+Inside one database transaction, the first submission stores the reference and the brief together. A second submission with matching content gets the original reference back. If the fields changed, the server reports a conflict.
+
+## One entry in the inbox
+
+The database tells the caller whether it created a record. Only a new record can trigger a notification. That last detail keeps a shaky connection from looking like several people asking for the same website.

@@ -1,0 +1,20 @@
+---
+title: "Removing a note from Line"
+desc: "Why a Markdown library needs a clear distinction between a file and an index entry."
+image: "/projects/line.png"
+tags: ["macOS", "Design"]
+date: "2026-12-10"
+isPublished: true
+---
+
+## A small question about ownership
+
+If you remove a book from a reading list, you still own the book. I wanted the same expectation to hold when removing a Markdown file from Line.
+
+## Two places to look
+
+Finder shows the document on disk. Line shows a reference in a library. Those two things have different lifetimes. A note might stay in a project folder for years even if I only need it in my sidebar for a week.
+
+## Testing the promise
+
+Open a note in Line, remove it from the library, then open the original path in another editor. The file should still be there with its contents intact. That simple check captures the behavior better than a description of the index.
