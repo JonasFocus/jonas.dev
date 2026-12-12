@@ -106,33 +106,27 @@ export const Preloader = ({
             width === 0 ? "bg-neutral-200" : "bg-transparent"
           }`}
         >
-          <div className="relative z-10 grid w-full grid-cols-[1fr_auto_1fr] items-center">
-            <div className="flex justify-end pr-4">
-              <span
-                aria-hidden="true"
-                className="inline-block h-3 w-3 shrink-0 rounded-full bg-blue-600"
-              />
-            </div>
-
-            <div className="relative flex h-16 min-w-[150px] items-center overflow-hidden sm:min-w-[190px]">
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.p
-                  key={words[index]}
-                  initial={{ y: 24, opacity: 0, filter: "blur(4px)" }}
-                  animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-                  exit={{ y: -24, opacity: 0, filter: "blur(4px)" }}
-                  transition={{
-                    duration: TEXT_ANIM_DURATION_S,
-                    ease: TEXT_EASE,
-                  }}
-                  className="text-4xl font-medium tracking-tight whitespace-nowrap text-blue-600 sm:text-5xl"
-                >
-                  {words[index]}
-                </motion.p>
-              </AnimatePresence>
-            </div>
-
-            <div aria-hidden="true" />
+          {/* Overlap both greetings in one cell so each stays centered during the transition. */}
+          <div className="relative z-10 grid h-16 w-full place-items-center overflow-hidden">
+            <AnimatePresence initial={false}>
+              <motion.p
+                key={words[index]}
+                initial={{ y: 24, opacity: 0, filter: "blur(4px)" }}
+                animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                exit={{ y: -24, opacity: 0, filter: "blur(4px)" }}
+                transition={{
+                  duration: TEXT_ANIM_DURATION_S,
+                  ease: TEXT_EASE,
+                }}
+                className="col-start-1 row-start-1 flex items-center gap-4 text-4xl font-medium tracking-tight whitespace-nowrap text-blue-600 sm:text-5xl"
+              >
+                <span
+                  aria-hidden="true"
+                  className="size-3 shrink-0 rounded-full bg-current"
+                />
+                <span>{words[index]}</span>
+              </motion.p>
+            </AnimatePresence>
           </div>
 
           {width > 0 && (
