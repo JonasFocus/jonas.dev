@@ -110,7 +110,7 @@ export const Preloader = ({
             <div className="flex justify-end pr-4">
               <span
                 aria-hidden="true"
-                className="inline-block h-3 w-3 shrink-0 rounded-full bg-orange-500"
+                className="inline-block h-3 w-3 shrink-0 rounded-full bg-blue-600"
               />
             </div>
 
@@ -125,7 +125,7 @@ export const Preloader = ({
                     duration: TEXT_ANIM_DURATION_S,
                     ease: TEXT_EASE,
                   }}
-                  className="text-4xl font-medium tracking-tight whitespace-nowrap text-orange-500 sm:text-5xl"
+                  className="text-4xl font-medium tracking-tight whitespace-nowrap text-blue-600 sm:text-5xl"
                 >
                   {words[index]}
                 </motion.p>
