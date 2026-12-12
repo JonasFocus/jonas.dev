@@ -1,0 +1,224 @@
+.perch {
+  aspect-ratio: 1;
+  border-radius: 30%;
+  cursor: pointer;
+  touch-action: manipulation;
+  isolation: isolate;
+  z-index: 20;
+}
+
+.perch:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.side {
+  display: none;
+}
+
+.profile {
+  position: absolute;
+  bottom: -0.5rem;
+  right: -0.5rem;
+  width: min(25vw, 6rem);
+}
+
+/* On tablets the portrait shifts left, leaving space below the location. */
+@media (min-width: 48rem) {
+  .profile {
+    width: 6.5rem;
+    bottom: -10rem;
+    right: 0;
+  }
+}
+
+/* Wait for a full margin beside the 48rem reading column. */
+@media (min-width: 70rem) {
+  .profile {
+    display: none;
+  }
+
+  .side {
+    display: block;
+    position: fixed;
+    width: 9rem;
+    right: clamp(1rem, 4vw - 2rem, 4rem);
+    bottom: 1.25rem;
+  }
+}
+
+.perch::before {
+  content: "";
+  position: absolute;
+  inset: 86% 10% 6%;
+  background: currentColor;
+  border-radius: 50%;
+  opacity: 0.12;
+}
+
+.sprite,
+.water {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Each cell occupies one third of the sheet width and half its height.
+   Mirror the first row so Elowen looks in towards the page. */
+.sprite,
+.perch[data-pose="blink"] .sprite::after {
+  background: url("/assets/elowen.webp") no-repeat 0 0 / 300% 200%;
+  image-rendering: pixelated;
+}
+
+.sprite {
+  transform: scaleX(-1);
+}
+
+.perch[data-pose="blink"] .sprite::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-position: 50% 0;
+  transform: translateX(5%);
+  clip-path: polygon(35% 32%, 72% 26%, 72% 40%, 58% 42%, 53% 47%, 35% 46%);
+}
+
+.perch[data-pose="smile"] .sprite {
+  background-position: 50% 0;
+  translate: -5% 0;
+}
+
+.perch[data-pose="loaf"] .sprite {
+  background-position: 100% 0;
+}
+
+.perch:is([data-pose="sleep"], [data-pose="drink"], [data-pose="roll"])
+  .sprite {
+  transform: none;
+  translate: 0 9%;
+}
+
+.perch[data-pose="sleep"] .sprite {
+  background-position: 0 100%;
+}
+
+.perch[data-pose="drink"] .sprite {
+  background-position: 50% 100%;
+}
+
+.perch[data-pose="roll"] .sprite {
+  background-position: 100% 100%;
+}
+
+.water {
+  translate: 0 9%;
+}
+
+.tongue {
+  animation: lap 480ms steps(1) infinite;
+}
+
+.ripple {
+  animation: ripple 480ms steps(1) infinite;
+}
+
+.nap {
+  position: absolute;
+  bottom: 52%;
+  left: 14%;
+  font: bold 1rem monospace;
+  animation: drift 2.8s steps(8) infinite;
+}
+
+.name {
+  position: absolute;
+  left: 50%;
+  top: 99%;
+  translate: -50% 0;
+  opacity: 0;
+  font: 500 0.75rem/1.2 monospace;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+
+.perch:focus-visible .name,
+.perch:has(.heart) .name {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .perch:hover .name {
+    opacity: 1;
+  }
+}
+
+.heart {
+  position: absolute;
+  left: 70%;
+  top: 8%;
+  width: 17%;
+  animation: love 1.6s steps(12) both;
+}
+
+@keyframes lap {
+  0%,
+  36% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+}
+
+@keyframes ripple {
+  0%,
+  72% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 0.65;
+    translate: 0 1.5%;
+  }
+}
+
+@keyframes drift {
+  0% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  25%,
+  70% {
+    opacity: 0.7;
+  }
+  100% {
+    translate: 0.75rem -1.8rem;
+    opacity: 0;
+  }
+}
+
+@keyframes love {
+  0% {
+    translate: 0 50%;
+  }
+  28%,
+  72% {
+    translate: 0 -20%;
+    opacity: 1;
+  }
+  100% {
+    translate: 0 -65%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart {
+    animation: none;
+  }
+}

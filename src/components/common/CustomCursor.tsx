@@ -44,12 +44,11 @@ const CustomCursor = () => {
       mouseX.set(event.clientX);
       mouseY.set(event.clientY);
 
-      setIsVisible(true);
-
       const target = event.target;
 
       if (!(target instanceof Element)) return;
 
+      setIsVisible(!target.closest("[data-cursor='native']"));
       setIsInteractive(Boolean(target.closest(interactiveSelector)));
     };
 

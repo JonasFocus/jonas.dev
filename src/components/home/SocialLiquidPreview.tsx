@@ -18,8 +18,9 @@ import {
 
 import Image from "next/image";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import { cn } from "@/lib/utils";
 
 type Placement = "top" | "bottom" | "auto";
@@ -176,7 +177,7 @@ const SocialLiquidPreview = ({
   children,
   className,
 }: SocialLiquidPreviewProps) => {
-  const still = !!useReducedMotion();
+  const still = usePrefersReducedMotion();
   const box = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
