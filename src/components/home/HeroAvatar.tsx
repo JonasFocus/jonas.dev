@@ -11,6 +11,7 @@ import { caveat } from "@/config/font";
 import { useSound } from "@/context/SoundContext";
 import { CircleZap } from "@/svgs/essentials/CircleZap";
 
+import { Elowen } from "../common/Elowen";
 import { Reveal } from "../common/Reveal";
 import { AvailableBadge } from "./AvailableBadge";
 
@@ -248,6 +249,8 @@ export const HeroAvatar = () => {
           <AvailableBadge />
         </div>
       </Reveal>
+
+      <Elowen placement="profile" />
 
       {/* Glitch sound */}
       <audio ref={audioRef} src="/assets/glitch.wav" preload="auto" />

@@ -2,7 +2,9 @@
 
 import type { ReactNode } from "react";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 type RevealProps = {
   children: ReactNode;
@@ -11,7 +13,7 @@ type RevealProps = {
 };
 
 export function Reveal({ children, delay = 0, className }: RevealProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = usePrefersReducedMotion();
 
   return (
     <motion.div
