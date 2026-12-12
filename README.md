@@ -13,7 +13,7 @@ Use Node 24 and run `npm ci`, then `npm run dev`. No database or API credentials
 - Profile, links, tools and experience live under `src/config`. The introduction is in `src/components/home/LiquidHoverPreview.tsx`.
 - Edit published projects and posts under `src/data`. The sitemap and RSS feed follow the published MDX entries.
 - The lists under `src/lib` hold books, movies, gear, testimonials and editor settings. Keep personal claims and quotes accurate.
-- Replace `public/assets/jonas.jpeg` to switch portraits. The crop is in HeroAvatar. Regenerate the skyline with `node scripts/skyline.mjs` and the PDF with `python3 scripts/resume.py` using ReportLab.
+- Replace `public/assets/jonas.jpeg` to switch portraits. The crop is in HeroAvatar. The generated Austin panorama is `public/assets/austin.webp`. Regenerate the PDF with `python3 scripts/resume.py` using ReportLab.
 
 ## Optional services
 

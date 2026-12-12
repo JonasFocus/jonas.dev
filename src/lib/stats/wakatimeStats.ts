@@ -98,15 +98,9 @@ export function parseWakaTime(
     };
   }
 
-  // Heartbeats can contain either Unix-style or Windows-style paths.
-  const entity = latestHeartbeat.entity ?? "";
-  const file = entity.split(/[\\/]/).pop() || null;
-
   return {
     status: "online",
     editor: normalizeEditor(latestHeartbeat.editor) || "Cursor",
-    project: latestHeartbeat.project ?? null,
-    file,
     totalSeconds: today?.grand_total?.total_seconds ?? 0,
     yesterdayTime,
   };

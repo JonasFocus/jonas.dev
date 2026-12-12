@@ -16,9 +16,12 @@ for (const width of [360, 1440]) {
     await expect(page.locator("body")).not.toContainText(
       /Mohan|igmoni|Bengaluru/,
     );
-    await expect(
-      page.locator('img[src="/assets/austin.svg"]').first(),
-    ).toBeVisible();
+    const banner = page.getByRole("img", { name: /Downtown Austin/ });
+    await expect(banner).toBeVisible();
+    await expect(banner).toHaveAttribute("src", /austin\.webp/);
+    await expect
+      .poll(() => banner.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);

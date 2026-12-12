@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 import Image from "next/image";
 
-import { formatDuration, parseWakaTime } from "@/lib/stats/wakatimeStats";
-import { type WakaTimeApiResponse, type WakaTimeData } from "@/types/wakatime";
+import { formatDuration } from "@/lib/stats/wakatimeStats";
+import { type WakaTimeData } from "@/types/wakatime";
 
 const POLL_INTERVAL = 30_000; // Refresh WakaTime every 30 seconds.
 const TIMER_INTERVAL = 1_000; // Update the displayed counter every second.
@@ -36,12 +36,11 @@ const WakaTimeData = () => {
           throw new Error(`Request failed: ${response.status}`);
         }
 
-        const json: WakaTimeApiResponse = await response.json();
-        if (!json) {
+        const parsed: WakaTimeData | null = await response.json();
+        if (!parsed) {
           if (active) setHasError(true);
           return;
         }
-        const parsed = parseWakaTime(json);
 
         if (!active) return;
 
@@ -127,22 +126,6 @@ const WakaTimeData = () => {
           <span>for</span>
           <span className="font-medium">{formatDuration(displaySeconds)}</span>
         </div>
-
-        {data.project && data.file ? (
-          <div className="text-muted-foreground text-sm">
-            Working on{" "}
-            <span className="text-primary font-medium dark:text-white">
-              {data.project}
-              <span className="font-normal"> & editing file: </span>
-              {data.file}
-            </span>
-          </div>
-        ) : (
-          <div className="text-primary text-sm dark:text-white">
-            Thinking & coding.{" "}
-            <span className="text-accent font-medium">Coding</span>
-          </div>
-        )}
       </div>
     );
   }

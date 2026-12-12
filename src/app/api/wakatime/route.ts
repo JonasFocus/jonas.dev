@@ -1,9 +1,10 @@
 import { connection, NextResponse } from "next/server";
 
+import { parseWakaTime } from "@/lib/stats/wakatimeStats";
 import type { WakaTimeApiResponse } from "@/types/wakatime";
 
 const WAKATIME_API = "https://wakatime.com/api/v1";
-const CACHE_DURATION = 900;
+const CACHE_DURATION = 60;
 const RATE_LIMIT_COOLDOWN = 60_000;
 
 let cachedData: WakaTimeApiResponse | null = null;
@@ -96,6 +97,14 @@ async function loadWakaTimeData(
   };
 }
 
+// Never send raw heartbeats, client project names or filenames to the browser.
+function publicActivity(data: WakaTimeApiResponse) {
+  return parseWakaTime(data, {
+    onlineThresholdSeconds:
+      Number(process.env.WAKATIME_ONLINE_THRESHOLD_SECONDS) || 180,
+  });
+}
+
 export async function GET() {
   await connection();
 
@@ -108,9 +117,9 @@ export async function GET() {
     // Validate the configured timezone.
     new Intl.DateTimeFormat("en-US", { timeZone: timezone });
 
-    // Reuse the last successful result for five minutes.
+    // Reuse the last successful result for one minute.
     if (cachedData && Date.now() < cacheExpiresAt) {
-      return NextResponse.json(cachedData, {
+      return NextResponse.json(publicActivity(cachedData), {
         headers: {
           "Cache-Control": "private, max-age=60",
         },
@@ -120,7 +129,7 @@ export async function GET() {
     // Avoid repeatedly hitting WakaTime while rate-limited.
     if (Date.now() < rateLimitedUntil) {
       if (cachedData) {
-        return NextResponse.json(cachedData, {
+        return NextResponse.json(publicActivity(cachedData), {
           headers: {
             "Cache-Control": "private, max-age=60",
             "X-WakaTime-Stale": "true",
@@ -154,7 +163,7 @@ export async function GET() {
       cachedData = result;
       cacheExpiresAt = Date.now() + CACHE_DURATION * 1000;
 
-      return NextResponse.json(result, {
+      return NextResponse.json(publicActivity(result), {
         headers: {
           "Cache-Control": "private, max-age=60",
         },
@@ -169,7 +178,7 @@ export async function GET() {
 
     // Serve stale data if WakaTime is temporarily unavailable.
     if (cachedData) {
-      return NextResponse.json(cachedData, {
+      return NextResponse.json(publicActivity(cachedData), {
         headers: {
           "Cache-Control": "private, max-age=60",
           "X-WakaTime-Stale": "true",

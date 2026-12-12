@@ -3,8 +3,6 @@ export type WakaTimeStatus = "online" | "offline";
 export type WakaTimeData = {
   status: WakaTimeStatus;
   editor?: string;
-  project?: string | null;
-  file?: string | null;
   totalSeconds?: number;
   yesterdayTime: string;
 };
@@ -12,9 +10,7 @@ export type WakaTimeData = {
 export type WakaTimeHeartbeat = {
   time?: number;
   created_at?: string;
-  entity?: string;
   editor?: string;
-  project?: string | null;
 };
 
 export type WakaTimeSummary = {

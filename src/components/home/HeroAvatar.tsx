@@ -157,12 +157,12 @@ export const HeroAvatar = () => {
       <Reveal>
         <div className="relative z-0 mx-auto my-5 h-42 w-full max-w-3xl overflow-hidden rounded-2xl shadow-xl sm:h-72 md:h-80">
           <Image
-            src="/assets/austin.svg"
+            src="/assets/austin.webp"
             alt="Downtown Austin at dusk across Lady Bird Lake"
             className="object-cover"
             fill
-            priority
-            unoptimized
+            sizes="(max-width: 768px) 100vw, 768px"
+            preload
           />
         </div>
       </Reveal>
