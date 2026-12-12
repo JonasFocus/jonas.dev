@@ -1,0 +1,35 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+enum SponsorStatus {
+  PENDING
+  ACTIVE
+  INACTIVE
+}
+
+model Sponsor {
+  id             String        @id @default(cuid())
+  name           String
+  imageUrl       String
+  link           String?
+  email          String?
+  paymentId      String?       @unique
+  claimedAt      DateTime?
+  status         SponsorStatus @default(PENDING)
+  hidden         Boolean       @default(false) // kill switch for moderation
+  subscriptionId String?       @unique // unused for one-time seats, safe to drop later
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([email])
+}

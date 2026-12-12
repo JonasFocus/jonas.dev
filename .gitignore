@@ -45,3 +45,6 @@ next-env.d.ts
 
 # private local notes
 codenames.md
+/src/generated/
+/test-results/
+/playwright-report/
