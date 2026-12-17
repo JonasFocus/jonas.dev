@@ -36,8 +36,17 @@ for (const width of [360, 1440]) {
     await page.getByRole("button", { name: /toggle theme/i }).click();
     await expect(page.locator("html")).not.toHaveAttribute("class", theme!);
     await expect(
-      page.getByText("Sponsorships are open.", { exact: false }),
+      page.getByText("Sponsorships are open. Inquire today.", { exact: true }),
     ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Inquire today." }),
+    ).toHaveCount(0);
+    await expect(
+      page.getByText(/Victoria, TX/).first(),
+    ).toBeAttached();
+    await expect(
+      page.getByText(/Austin, TX/).first(),
+    ).toBeAttached();
     await expect(
       page.getByRole("heading", { name: "Experience", exact: true }),
     ).toHaveCount(0);
@@ -71,8 +80,7 @@ test("portfolio routes, feed, downloadable resume and CRM handoff", async ({
     "projects/krevo",
     "projects/chartme",
     "blog",
-    "blog/retrying-a-project-inquiry",
-    "blog/files-on-disk",
+    "blog/welcome",
     "designs",
     "side-quests",
     "resume",
@@ -97,7 +105,7 @@ test("portfolio routes, feed, downloadable resume and CRM handoff", async ({
   }
   const feed = await request.get("/blog/feed.xml");
   expect(await feed.text()).toContain(
-    "https://www.jonasinfocus.com/blog/files-on-disk",
+    "https://www.jonasinfocus.com/blog/welcome",
   );
   for (const [path, to] of [
     ["/admin/login", "/admin/login"],

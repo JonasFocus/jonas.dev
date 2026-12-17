@@ -238,7 +238,7 @@ const LiquidHoverPreview = () => {
               onMouseLeave={() => setActiveCard(null)}
             />
           </Link>
-          , I help founders go from rough idea to live product—without the tech
+          , I help founders go from rough idea to live product, without the tech
           headaches, missed deadlines, or agency bloat. I also build{" "}
           <HoverTrigger
             word="ChartMe"

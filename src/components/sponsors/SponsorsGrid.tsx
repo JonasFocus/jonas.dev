@@ -99,13 +99,7 @@ export function SponsorsGrid({ sponsors }: { sponsors: Sponsor[] }) {
       <div className="my-6 flex items-center gap-4 rounded-2xl border border-dashed p-5">
         <GithubSvg className="size-7 shrink-0" />
         <p className="text-muted-foreground text-sm">
-          Sponsorships are open.{" "}
-          <Link
-            href="/contact"
-            className="text-foreground underline underline-offset-4"
-          >
-            Inquire today.
-          </Link>
+          Sponsorships are open. Inquire today.
         </p>
       </div>
     );
