@@ -2,35 +2,33 @@ import { Container } from "@/components/common/Container";
 import { Heading } from "@/components/common/Heading";
 import { Reveal } from "@/components/common/Reveal";
 import { SubHeading } from "@/components/common/SubHeading";
-import { TestimonialCard } from "@/components/testimonials/TestimonialCard";
+import { TestimonialWall } from "@/components/testimonial-wall-clean";
 import { Separator } from "@/components/ui/separator";
-import { testimonials } from "@/lib/testimonials";
+import { wallTestimonials } from "@/lib/testimonials";
 
 export const metadata = {
   title: "Testimonials",
-  description: "What people have to say about my work.",
+  description: "What business owners in Victoria and Austin, TX say about working with Jonas.",
 };
 
-export default function page() {
+export default function Page() {
   return (
-    <Container>
+    <Container className="mt-5 px-4 md:px-6 lg:px-0">
       <Reveal>
-        <Heading as="h1">what people said.</Heading>
-        <SubHeading>Client notes will appear here with permission.</SubHeading>
+        <Heading as="h1">Testimonials</Heading>
+        <SubHeading>
+          Notes from business owners across Victoria, TX and Austin, TX.
+        </SubHeading>
         <Separator className="my-5 mt-10" />
       </Reveal>
 
-      <div className="mt-4 grid grid-cols-1 md:grid-cols-2">
-        {testimonials.map((item, id) => (
-          <Reveal delay={id * 0.08} key={id}>
-            <div
-              key={item.id}
-              className="h-full border-b border-dashed border-neutral-800 md:odd:border-r"
-            >
-              <TestimonialCard item={item} />
-            </div>
-          </Reveal>
-        ))}
+      <div className="mt-6">
+        <TestimonialWall
+          items={wallTestimonials}
+          columns={2}
+          speed={24}
+          label="Client testimonials from Victoria and Austin, TX"
+        />
       </div>
     </Container>
   );

@@ -1,4 +1,3 @@
-import { experience } from "@/config/experience";
 import { heroConfig } from "@/config/hero";
 import { pageMetaData, siteConfig } from "@/config/meta";
 import { getBlogs } from "@/lib/blog";
@@ -23,11 +22,6 @@ export async function GET() {
     return `- [${project.shortTitle}](${links[0]}): ${project.description}${links.length > 1 ? ` (${links.slice(1).join(", ")})` : ""}`;
   });
 
-  const experienceLines = experience.map(
-    (item) =>
-      `- ${item.post} at ${item.company} (${item.duration}, ${item.place}): ${item.description}`,
-  );
-
   const blogLines = blogs.map(
     (blog) => `- [${blog.title}](${baseUrl}/blog/${blog.slug}): ${blog.desc}`,
   );
@@ -49,12 +43,6 @@ ${projectLines.join("\n")}
 
 - [All Projects](${baseUrl}/projects)
 
-## Experience
-
-${experienceLines.join("\n")}
-
-- [Work Experience](${baseUrl}/work)
-
 ## Blog
 
 ${blogLines.join("\n")}
@@ -69,10 +57,6 @@ ${blogLines.join("\n")}
 - [Contact](${baseUrl}/contact)
 - [Sponsor](${baseUrl}/sponsor)
 - [Testimonials](${baseUrl}/testimonials)
-- [Gears](${baseUrl}/gears)
-- [Setup](${baseUrl}/setup)
-- [Books](${baseUrl}/books)
-- [Movies](${baseUrl}/movies)
 - [Designs](${baseUrl}/designs)
 - [Side Quests](${baseUrl}/side-quests)
 

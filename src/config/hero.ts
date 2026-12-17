@@ -4,7 +4,7 @@ import { Globe, Mail } from "lucide-react";
 export const heroConfig = {
   name: "Jonas Bubela",
   description: "Full-stack developer based in Austin, TX.",
-  professions: ["Product Builder", "UI Designer", "Mac Developer"],
+  professions: ["Product Builder", "UI Designer", "Web App Builder"],
   socialLinks: [
     {
       id: 1,

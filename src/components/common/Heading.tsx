@@ -2,7 +2,7 @@ import React from "react";
 
 import { cn } from "cn";
 
-import { instrumentSerif } from "@/config/font";
+import { hostGrotesk } from "@/config/font";
 
 type HeadingProps = {
   children: React.ReactNode;
@@ -24,9 +24,9 @@ const Heading = ({ children, className, as, Icon }: HeadingProps) => {
   return (
     <Tag
       className={cn(
-        "mt-7 font-semibold italic",
+        "mt-7 font-semibold tracking-tight",
         headingSizes[as],
-        instrumentSerif.className,
+        hostGrotesk.className,
         Icon && "flex items-center gap-2",
         className,
       )}

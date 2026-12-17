@@ -7,7 +7,6 @@ import Image from "next/image";
 import { Volume2, VolumeX, Zap } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
-import { caveat } from "@/config/font";
 import { useSound } from "@/context/SoundContext";
 import { CircleZap } from "@/svgs/essentials/CircleZap";
 
@@ -191,10 +190,10 @@ export const HeroAvatar = () => {
 
       {/* Desktop: Hire Me annotation */}
       <Reveal delay={0.5}>
-        <div className="absolute -bottom-5 -left-30 z-20 hidden -rotate-12 flex-col items-center lg:flex">
+        <div className="absolute -bottom-5 -left-30 z-20 hidden flex-col items-center lg:flex">
           <a
             href="https://krevo.io/#contact"
-            className={`${caveat.className} hire-me-shake text-muted-foreground hover:text-accent-foreground text-2xl`}
+            className="hire-me-shake text-muted-foreground hover:text-accent-foreground text-sm font-medium tracking-wider uppercase"
           >
             HIRE ME
           </a>

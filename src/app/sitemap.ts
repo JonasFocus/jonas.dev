@@ -8,19 +8,13 @@ export default async function sitemap() {
     "",
     "/projects",
     "/blog",
-    "/work",
     ...projects.map((p) => "/projects/" + p.slug),
     ...posts.map((p) => "/blog/" + p.slug),
     "/sponsor",
     "/resume",
     "/testimonials",
-
-    "/gears",
-    "/setup",
     "/contact",
     "/side-quests",
-    "/books",
-    "/movies",
     "/designs",
   ];
 
