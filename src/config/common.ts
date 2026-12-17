@@ -26,47 +26,16 @@ export const navSocialLinks = [
   { id: 2, name: "Krevo", icon: Globe, value: "https://krevo.io" },
 ];
 
-export const setupConfig = [
-  {
-    title: "Gears",
-    href: "/gears",
-    description: "Hardware, development tools and extensions.",
-  },
-  {
-    title: "Setup",
-    href: "/setup",
-    description: "VS Code / Cursor configuration and extensions guide.",
-  },
-];
-
-export const personalConfig = [
-  {
-    title: "Books",
-    href: "/books",
-    description: "My reading list and notes.",
-  },
-  {
-    title: "Movies",
-    href: "/movies",
-    description: "My film and television watchlist.",
-  },
-];
-
 export const footerLinks = [
   { name: "Home", href: "/" },
   { name: "Projects", href: "/projects" },
   { name: "Blog", href: "/blog" },
-  { name: "Work", href: "/work" },
   { name: "Sponsor", href: "/sponsor" },
   { name: "Resume", href: "/resume" },
   { name: "Testimonials", href: "/testimonials" },
   { name: "Claim seat", href: "/sponsor/claim" },
-  { name: "Gears", href: "/gears" },
-  { name: "Setup", href: "/setup" },
   { name: "Contact", href: "/contact" },
   { name: "Side Quests", href: "/side-quests" },
-  { name: "Books", href: "/books" },
-  { name: "Movies", href: "/movies" },
   { name: "Designs", href: "/designs" },
   { name: "RSS Feed", href: "/blog/feed.xml" },
 ];

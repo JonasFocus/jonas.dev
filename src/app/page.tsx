@@ -3,13 +3,9 @@ import { Suspense } from "react";
 import { Container } from "@/components/common/Container";
 import { Reveal } from "@/components/common/Reveal";
 import { Blog } from "@/components/home/Blog";
-import { Experience } from "@/components/home/Experience";
 import { Github } from "@/components/home/Github";
 import { Hero } from "@/components/home/Hero";
-import InsightsCard from "@/components/home/InsightCard";
-import { Personal } from "@/components/home/Personal";
 import { Projects } from "@/components/home/Projects";
-import { Setup } from "@/components/home/Setup";
 import { SkillsCarousel } from "@/components/home/SkillsCarousel";
 import { Spotify } from "@/components/home/Spotify";
 import { Tools } from "@/components/home/Tools";
@@ -54,10 +50,6 @@ const Page = async () => {
         <Projects />
 
         <Reveal delay={0.1}>
-          <Experience />
-        </Reveal>
-
-        <Reveal delay={0.1}>
           <Github />
         </Reveal>
 
@@ -65,16 +57,11 @@ const Page = async () => {
           <SponsorsCard />
         </Suspense>
 
-        <InsightsCard />
-
         <Testimonial />
 
         <Blog />
 
         <Tools />
-
-        <Setup />
-        <Personal />
       </Container>
     </>
   );

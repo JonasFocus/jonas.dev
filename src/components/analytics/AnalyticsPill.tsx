@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-import { instrumentSerif } from "@/config/font";
 import { cn } from "@/lib/utils";
 
 type AnalyticsStats = {
@@ -103,8 +102,7 @@ export function AnalyticsPill({ className }: { className?: string }) {
     <div
       className={cn(
         "inline-flex w-fit items-center justify-center gap-2.5 rounded-full border border-neutral-200/80 bg-white/80 px-4 py-1.5 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.08)] backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-900/80 dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.5)]",
-        instrumentSerif.className,
-        "text-sm whitespace-nowrap italic sm:text-base",
+        "text-sm whitespace-nowrap sm:text-base",
         className,
       )}
     >

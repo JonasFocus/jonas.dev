@@ -7,13 +7,10 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Toaster } from "sonner";
 
 import { UmamiAnalytics } from "@/components/analytics/UmamiAnalytics";
-import { CustomCursor } from "@/components/common/CustomCursor";
 import { Footer } from "@/components/common/Footer";
 import { Navbar } from "@/components/common/Navbar";
 import { NavigationProgress } from "@/components/common/NavigationProgress";
 import { PreloaderWrapper } from "@/components/common/PreloaderWrapper";
-import { Quote } from "@/components/common/Quote";
-import { Reveal } from "@/components/common/Reveal";
 import SwarmTrigger from "@/components/common/SwarmTrigger";
 import { archivo } from "@/config/font";
 import { AppProviders } from "@/providers/AppProviders";
@@ -31,14 +28,14 @@ export const metadata: Metadata = {
   },
 
   description:
-    "Full-stack developer in Austin, Texas. I build websites at Krevo, clinical software with ChartMe, and native Mac apps like Line.",
+    "Freelance software engineer in Austin, Texas. I build fast websites and custom web apps through Krevo, plus clinical software with ChartMe.",
 
   openGraph: {
     type: "website",
     url: "https://www.jonasinfocus.com/",
     title: "Jonas Bubela - Full Stack Web Developer",
     description:
-      "Full-stack developer in Austin, Texas. I build websites at Krevo, clinical software with ChartMe, and native Mac apps like Line.",
+      "Freelance software engineer in Austin, Texas. I build fast websites and custom web apps through Krevo, plus clinical software with ChartMe.",
     siteName: "Jonas Bubela",
     images: [
       {
@@ -54,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Jonas Bubela - Full Stack Web Developer",
     description:
-      "Full-stack developer in Austin, Texas. I build websites at Krevo, clinical software with ChartMe, and native Mac apps like Line.",
+      "Freelance software engineer in Austin, Texas. I build fast websites and custom web apps through Krevo, plus clinical software with ChartMe.",
     images: ["https://www.jonasinfocus.com/meta/og-img.png"],
   },
 
@@ -95,14 +92,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <AppProviders>
             <NavigationProgress />
             <Toaster richColors position="top-right" />
-            <CustomCursor />
             <Navbar />
             {children}
             <SwarmTrigger />
 
-            <Reveal delay={0.2}>
-              <Quote />
-            </Reveal>
             <Footer />
             {process.env.VERCEL && <Analytics />}
             <UmamiAnalytics />

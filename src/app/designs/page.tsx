@@ -5,7 +5,7 @@ import { Heading } from "@/components/common/Heading";
 import { Reveal } from "@/components/common/Reveal";
 import { SubHeading } from "@/components/common/SubHeading";
 import { Separator } from "@/components/ui/separator";
-import { instrumentSerif } from "@/config/font";
+import { hostGrotesk } from "@/config/font";
 import { generateContentMetadata } from "@/lib/stats/seo";
 
 export function generateMetadata(): Metadata {
@@ -35,7 +35,7 @@ export default function Page() {
       <Reveal delay={0.15}>
         <div className="relative flex min-h-[30vh] items-center justify-center overflow-hidden rounded-2xl">
           <p
-            className={`${instrumentSerif.className} animate-coming-soon-color relative z-10 h-36 text-center text-6xl italic sm:text-8xl`}
+            className={`${hostGrotesk.className} animate-coming-soon-color relative z-10 h-36 text-center text-6xl font-semibold tracking-tight sm:text-8xl`}
           >
             Coming soon...
           </p>

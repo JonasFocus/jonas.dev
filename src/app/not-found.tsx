@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import { Container } from "@/components/common/Container";
 import { Footer } from "@/components/common/Footer";
-import { Quote } from "@/components/common/Quote";
 import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
@@ -32,7 +31,6 @@ export default function NotFound() {
         </div>
       </section>
 
-      <Quote />
       <Footer />
     </Container>
   );

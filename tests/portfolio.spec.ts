@@ -35,15 +35,32 @@ for (const width of [360, 1440]) {
     const theme = await page.locator("html").getAttribute("class");
     await page.getByRole("button", { name: /toggle theme/i }).click();
     await expect(page.locator("html")).not.toHaveAttribute("class", theme!);
+    await expect(
+      page.getByText("Sponsorships are open.", { exact: false }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Experience", exact: true }),
+    ).toHaveCount(0);
+    await expect(
+      page.getByRole("heading", { name: "Development", exact: true }),
+    ).toHaveCount(0);
+    await expect(
+      page.getByRole("heading", { name: "Personal", exact: true }),
+    ).toHaveCount(0);
+    const letsTalk = page.getByRole("button", { name: "Let's talk" });
+    await expect(letsTalk).toBeVisible();
+    await letsTalk.click();
+    await expect(page).toHaveURL(/\/$/);
     await page
       .getByRole("navigation", { name: "Main navigation" })
       .getByRole("link", { name: "Projects" })
       .click();
     await expect(page).toHaveURL(/\/projects$/);
-    for (const slug of ["krevo", "line", "chartme"])
+    for (const slug of ["krevo", "chartme"])
       await expect(
         page.locator(`a[href="/projects/${slug}"]`).first(),
       ).toBeAttached();
+    await expect(page.locator('a[href="/projects/line"]')).toHaveCount(0);
   });
 }
 test("portfolio routes, feed, downloadable resume and CRM handoff", async ({
@@ -52,18 +69,12 @@ test("portfolio routes, feed, downloadable resume and CRM handoff", async ({
   for (const path of [
     "projects",
     "projects/krevo",
-    "projects/line",
     "projects/chartme",
     "blog",
     "blog/retrying-a-project-inquiry",
     "blog/files-on-disk",
     "designs",
     "side-quests",
-    "books",
-    "gears",
-    "movies",
-    "setup",
-    "work",
     "resume",
     "contact",
     "sponsor",
@@ -77,6 +88,12 @@ test("portfolio routes, feed, downloadable resume and CRM handoff", async ({
   ]) {
     const res = await request.get("/" + path);
     expect(res.status(), path).toBe(200);
+  }
+  const lineRes = await request.get("/projects/line");
+  expect(await lineRes.text()).toContain("Page not found");
+  for (const removed of ["work", "gears", "setup", "books", "movies"]) {
+    const res = await request.get("/" + removed);
+    expect(res.status(), removed).toBe(404);
   }
   const feed = await request.get("/blog/feed.xml");
   expect(await feed.text()).toContain(

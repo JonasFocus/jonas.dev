@@ -7,7 +7,7 @@ import Link from "next/link";
 
 import { AnimatePresence, motion } from "motion/react";
 
-type CardKey = "Jonas" | "interfaces" | "Line" | "here";
+type CardKey = "Jonas" | "Krevo" | "ChartMe" | "here";
 
 type CardData = {
   key: CardKey;
@@ -21,14 +21,14 @@ const CARDS: Record<CardKey, CardData> = {
     imgSrc: "/assets/jonas.jpeg",
     rotate: -1,
   },
-  interfaces: {
-    key: "interfaces",
-    imgSrc: "/projects/chartme.png",
+  Krevo: {
+    key: "Krevo",
+    imgSrc: "/projects/krevo.png",
     rotate: 2,
   },
-  Line: {
-    key: "Line",
-    imgSrc: "/projects/line.png",
+  ChartMe: {
+    key: "ChartMe",
+    imgSrc: "/projects/chartme.png",
     rotate: -2,
   },
   here: {
@@ -213,39 +213,40 @@ const LiquidHoverPreview = () => {
             about me.
           </p>
           <p>
-            Hey! I&apos;m{" "}
-            <HoverTrigger
-              word="Jonas"
-              onMouseEnter={(e) => handleEnter("Jonas", e)}
-              onMouseLeave={() => setActiveCard(null)}
-            />
-            , a{" "}
-            <SelectionBadge color="blue">full-stack developer</SelectionBadge>{" "}
-            in Austin, TX. I run{" "}
-            <Link className="underline" href="https://krevo.io">
-              Krevo
-            </Link>
-            , where I build websites and{" "}
-            <HoverTrigger
-              word="interfaces"
-              onMouseEnter={(e) => handleEnter("interfaces", e)}
-              onMouseLeave={() => setActiveCard(null)}
-            />{" "}
-            for founders and small businesses. I work mostly in{" "}
-            <SelectionBadge color="emerald">TypeScript</SelectionBadge>, React
-            and PostgreSQL.
+            Most business owners lose sales because their website looks outdated
+            and their software slows their team down.
           </p>
         </div>
         <p>
-          My other projects include{" "}
-          <SelectionBadge color="purple">ChartMe</SelectionBadge>, a clinical
-          workspace that keeps patient history beside the note, and{" "}
+          I&apos;m{" "}
           <HoverTrigger
-            word="Line"
-            onMouseEnter={(e) => handleEnter("Line", e)}
+            word="Jonas"
+            onMouseEnter={(e) => handleEnter("Jonas", e)}
             onMouseLeave={() => setActiveCard(null)}
           />
-          , a Markdown editor for Mac that keeps your files on disk.
+          . I build fast websites and custom web apps that turn visitors into{" "}
+          <SelectionBadge color="blue">paying customers</SelectionBadge> and
+          save your team{" "}
+          <SelectionBadge color="emerald">hours every week</SelectionBadge>.
+        </p>
+        <p>
+          Through{" "}
+          <Link className="underline" href="https://krevo.io">
+            <HoverTrigger
+              word="Krevo"
+              onMouseEnter={(e) => handleEnter("Krevo", e)}
+              onMouseLeave={() => setActiveCard(null)}
+            />
+          </Link>
+          , I help founders go from rough idea to live product—without the tech
+          headaches, missed deadlines, or agency bloat. I also build{" "}
+          <HoverTrigger
+            word="ChartMe"
+            onMouseEnter={(e) => handleEnter("ChartMe", e)}
+            onMouseLeave={() => setActiveCard(null)}
+          />
+          , software that helps clinicians finish notes faster and spend more
+          time with patients.
         </p>
         <p hidden>
           Get my <SelectionBadge color="amber">résumé</SelectionBadge>{" "}
@@ -322,7 +323,7 @@ const SelectionBadge = ({
     <span
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative inline-block cursor-default px-1 py-0.5 transition-colors duration-200 hover:text-neutral-900 dark:hover:text-neutral-100"
+      className="relative -mx-0.5 inline-block cursor-default px-0.5 py-0.5 transition-colors duration-200 hover:text-neutral-900 dark:hover:text-neutral-100"
     >
       <AnimatePresence>
         {hovered && (

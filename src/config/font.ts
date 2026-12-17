@@ -1,18 +1,4 @@
-import {
-  Caveat,
-  Geist_Mono,
-  Instrument_Serif,
-  Poppins,
-  Archivo,
-  Host_Grotesk,
-} from "next/font/google";
-
-export const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-});
+import { Geist_Mono, Poppins, Archivo, Host_Grotesk } from "next/font/google";
 
 export const poppins = Poppins({
   variable: "--font-poppins",
@@ -23,11 +9,6 @@ export const poppins = Poppins({
 export const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-});
-
-export const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["400"],
 });
 
 export const archivo = Archivo({

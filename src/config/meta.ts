@@ -43,7 +43,7 @@ export const pageMetaData: Record<string, PageMeta> = {
   "/": {
     title: `${item.name} - Full Stack Developer`,
     description:
-      "Full-stack developer in Austin, Texas. I build websites at Krevo, clinical software with ChartMe, and native Mac apps like Line.",
+      "Freelance software engineer in Austin, Texas. I build fast websites and custom web apps through Krevo, plus clinical software with ChartMe.",
     ogImage: "/meta/og-img.png",
   },
 
@@ -54,28 +54,9 @@ export const pageMetaData: Record<string, PageMeta> = {
     ogImage: "/meta/og-img.png",
   },
 
-  "/books": {
-    title: "Books - Reading & Recommendations",
-    description: "Books I've read and recommendations worth exploring.",
-    ogImage: "/meta/og-img.png",
-  },
-
   "/designs": {
     title: "Designs - Creative Work",
     description: "Explore my visual experiments, UI concepts, and design work.",
-    ogImage: "/meta/og-img.png",
-  },
-
-  "/gears": {
-    title: "Gears - My Setup & Tools",
-    description:
-      "Explore the tools, devices, and software I use to build products.",
-    ogImage: "/meta/og-img.png",
-  },
-
-  "/movies": {
-    title: "Movies - Watchlist & Reviews",
-    description: "Movies I've watched, saved, and recommend.",
     ogImage: "/meta/og-img.png",
   },
 
@@ -89,19 +70,6 @@ export const pageMetaData: Record<string, PageMeta> = {
     title: "Resume - Experience & Skills",
     description:
       "Explore my development experience, technical skills, and projects.",
-    ogImage: "/meta/og-img.png",
-  },
-
-  "/setup": {
-    title: "Setup - My Workspace",
-    description: "A look at my workspace, development environment, and setup.",
-    ogImage: "/meta/og-img.png",
-  },
-
-  "/work": {
-    title: "Work - Experience & Collaborations",
-    description:
-      "Explore my professional experience, collaborations, and work.",
     ogImage: "/meta/og-img.png",
   },
 

@@ -99,14 +99,13 @@ export function SponsorsGrid({ sponsors }: { sponsors: Sponsor[] }) {
       <div className="my-6 flex items-center gap-4 rounded-2xl border border-dashed p-5">
         <GithubSvg className="size-7 shrink-0" />
         <p className="text-muted-foreground text-sm">
-          Sponsorships are closed. You can still follow my work on{" "}
-          <a
-            className="text-foreground underline"
-            href={sponsorConfig.githubSponsorUrl}
+          Sponsorships are open.{" "}
+          <Link
+            href="/contact"
+            className="text-foreground underline underline-offset-4"
           >
-            GitHub
-          </a>
-          .
+            Inquire today.
+          </Link>
         </p>
       </div>
     );

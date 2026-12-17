@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 import { motion } from "motion/react";
 
-import { instrumentSerif } from "@/config/font";
+import { hostGrotesk } from "@/config/font";
 import { heroConfig } from "@/config/hero";
 
 import { Reveal } from "../common/Reveal";
@@ -36,7 +36,7 @@ export const HeroInfo = () => {
       <Reveal delay={0.3}>
         <div className="flex items-center justify-center gap-3 md:justify-start">
           <h1
-            className={`${instrumentSerif.className} text-3xl font-bold italic`}
+            className={`${hostGrotesk.className} text-3xl font-bold tracking-tight`}
           >
             {name}
           </h1>

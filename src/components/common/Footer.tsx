@@ -5,7 +5,7 @@ import { LightningBolt, PaperPlane, SpiderMan } from "trazo-stickers";
 
 import { footerLinks } from "@/config/common";
 import { CurrentYear } from "@/config/CurrentYear";
-import { instrumentSerif } from "@/config/font";
+import { hostGrotesk } from "@/config/font";
 import { heroConfig } from "@/config/hero";
 
 import { AnalyticsPill } from "../analytics/AnalyticsPill";
@@ -38,20 +38,13 @@ const Footer = () => {
             Have a project in mind?
           </p>
 
-          <Link
-            href="https://krevo.io/#contact"
-            className="group relative mt-4 inline-flex items-center gap-3 text-6xl font-medium tracking-tight text-neutral-900 transition-colors sm:text-8xl md:text-9xl dark:text-neutral-100"
+          <button
+            type="button"
+            className={`${hostGrotesk.className} group relative mt-4 inline-flex cursor-pointer items-center gap-3 text-6xl font-medium tracking-tight text-neutral-900 transition-colors sm:text-8xl md:text-9xl dark:text-neutral-100`}
           >
-            <span>
-              Let&apos;s{" "}
-              <span
-                className={`${instrumentSerif.className} font-normal italic`}
-              >
-                talk
-              </span>
-            </span>
+            <span>Let&apos;s talk</span>
             <ArrowUpRight className="size-9 text-neutral-400 transition-all duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5 group-hover:text-neutral-950 sm:size-14 dark:text-neutral-600 dark:group-hover:text-white" />
-          </Link>
+          </button>
 
           <p className="mt-6 max-w-md text-sm leading-relaxed text-neutral-500 sm:text-base dark:text-neutral-400">
             Building things for the web, exploring ideas, and figuring things
