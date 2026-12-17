@@ -8,7 +8,6 @@ import { Toaster } from "sonner";
 
 import { UmamiAnalytics } from "@/components/analytics/UmamiAnalytics";
 import { CustomCursor } from "@/components/common/CustomCursor";
-import { Elowen } from "@/components/common/Elowen";
 import { Footer } from "@/components/common/Footer";
 import { Navbar } from "@/components/common/Navbar";
 import { NavigationProgress } from "@/components/common/NavigationProgress";
@@ -98,7 +97,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Toaster richColors position="top-right" />
             <CustomCursor />
             <Navbar />
-            <Elowen placement="side" />
             {children}
             <SwarmTrigger />
 
