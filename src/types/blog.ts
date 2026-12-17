@@ -5,5 +5,6 @@ export type Blog = {
   image: string;
   tags: string[];
   date: string;
+  readTime: string;
   isPublished: boolean;
 };

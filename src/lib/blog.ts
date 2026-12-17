@@ -9,6 +9,16 @@ import type { Blog } from "@/types/blog";
 
 const BLOG_DIR = path.join(process.cwd(), "src/data/blog");
 
+function calculateReadTime(content: string): string {
+  const words = content
+    .replace(/[#>*_`[\]()-]/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const minutes = Math.max(1, Math.ceil(words / 200));
+  return `${minutes} min read`;
+}
+
 export async function getBlogs(): Promise<Blog[]> {
   "use cache";
 
@@ -22,7 +32,7 @@ export async function getBlogs(): Promise<Blog[]> {
       .map(async (file) => {
         const source = await fs.readFile(path.join(BLOG_DIR, file), "utf8");
 
-        const { data } = matter(source);
+        const { data, content } = matter(source);
 
         return {
           slug: file.replace(/\.mdx$/, ""),
@@ -31,6 +41,7 @@ export async function getBlogs(): Promise<Blog[]> {
           image: data.image,
           tags: Array.isArray(data.tags) ? data.tags : [],
           date: data.date,
+          readTime: calculateReadTime(content),
           isPublished: data.isPublished === true,
         } satisfies Blog;
       }),
@@ -67,6 +78,7 @@ export async function getBlogBySlug(slug: string) {
       image: data.image,
       tags: Array.isArray(data.tags) ? data.tags : [],
       date: data.date,
+      readTime: calculateReadTime(content),
       isPublished: true,
     };
 

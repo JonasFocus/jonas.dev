@@ -6,15 +6,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { ArrowLeft, CalendarDays } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import rehypeSlug from "rehype-slug";
 
-import { BlogTableOfContents } from "@/components/blogs/BlogTableOfContents";
 import { RelatedBlogs } from "@/components/blogs/RelatedBlogs";
 import { Container } from "@/components/common/Container";
 import { Heading } from "@/components/common/Heading";
-import { SubHeading } from "@/components/common/SubHeading";
 import { Separator } from "@/components/ui/separator";
+import { heroConfig } from "@/config/hero";
 import { getBlogBySlug, getBlogs } from "@/lib/blog";
 import { generateContentMetadata } from "@/lib/stats/seo";
 
@@ -83,80 +82,70 @@ async function BlogContent({ params }: Props) {
   );
 
   return (
-    <>
-      <Container className="mt-5 px-4 md:px-6 lg:px-0">
-        <div className="mx-auto max-w-4xl">
-          <Link
-            href="/blog"
-            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-2 text-sm transition-colors"
+    <Container className="mt-5 px-4 md:px-6 lg:px-0">
+      <div className="mx-auto max-w-2xl">
+        <Link
+          href="/blog"
+          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-2 text-sm transition-colors"
+        >
+          <ArrowLeft className="size-4" />
+          All blogs
+        </Link>
+
+        <header className="mt-10">
+          <time
+            dateTime={blog.date}
+            className="text-muted-foreground block text-sm"
           >
-            <ArrowLeft className="size-4" />
-            All blogs
-          </Link>
+            {formattedDate}
+          </time>
 
-          <header className="mt-8">
-            <div className="mb-5 flex flex-wrap gap-2">
-              {blog.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-muted-foreground rounded-full border px-3 py-1 text-xs capitalize"
-                >
-                  {tag}
-                </span>
-              ))}
+          <Heading
+            as="h1"
+            className="mt-3 text-3xl leading-tight font-semibold tracking-tight sm:text-4xl"
+          >
+            {blog.title}
+          </Heading>
+
+          <p className="text-muted-foreground mt-3 text-sm">{blog.readTime}</p>
+
+          <div className="mt-6 flex items-center gap-3">
+            <div className="relative size-9 shrink-0 overflow-hidden rounded-full ring-1 ring-neutral-200 dark:ring-neutral-800">
+              <Image
+                src="/assets/jonas-blog-avatar.jpg"
+                alt={heroConfig.name}
+                fill
+                sizes="36px"
+                priority
+                className="object-cover object-[40%_42%]"
+              />
             </div>
-
-            <Heading
-              as="h1"
-              className="text-3xl leading-tight font-semibold tracking-tight sm:text-4xl lg:text-5xl"
-            >
-              {blog.title}
-            </Heading>
-
-            <SubHeading className="mt-5 max-w-2xl text-base leading-7">
-              {blog.desc}
-            </SubHeading>
-
-            <div className="text-muted-foreground mt-6 flex items-center gap-2 text-sm">
-              <CalendarDays className="size-4" />
-              <time dateTime={blog.date}>{formattedDate}</time>
-            </div>
-          </header>
-
-          <div className="bg-muted relative mt-9 aspect-video overflow-hidden rounded-2xl border">
-            <Image
-              src={blog.image}
-              alt={blog.title}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 800px"
-              className="object-cover"
-            />
+            <span className="text-foreground text-sm font-medium">
+              {heroConfig.name}
+            </span>
           </div>
+        </header>
 
-          <Separator className="my-10" />
+        <Separator className="my-8" />
 
-          <article id="blog-content" className="project-content">
-            <MDXRemote
-              source={content}
-              options={{
-                mdxOptions: {
-                  rehypePlugins: [rehypeSlug],
-                },
-              }}
-            />
-          </article>
-
-          <RelatedBlogs
-            currentSlug={blog.slug}
-            currentTags={blog.tags}
-            blogs={publishedBlogs}
+        <article id="blog-content" className="project-content">
+          <MDXRemote
+            source={content}
+            options={{
+              mdxOptions: {
+                rehypePlugins: [rehypeSlug],
+              },
+            }}
           />
-        </div>
-      </Container>
+        </article>
 
-      <BlogTableOfContents />
-    </>
+        <RelatedBlogs
+          currentSlug={blog.slug}
+          currentTags={blog.tags}
+          blogs={publishedBlogs}
+        />
+      </div>
+    </Container>
   );
 }
 
