@@ -4,8 +4,6 @@ import { Blog } from "@/svgs/essentials/Blog";
 import { Home } from "@/svgs/essentials/Home";
 import { Project } from "@/svgs/essentials/Project";
 import { Sponsor } from "@/svgs/essentials/Sponsor";
-import { Github } from "@/svgs/socials/Github";
-import { Globe } from "lucide-react";
 
 export const navItems = [
   { id: 1, name: "Home", icon: Home, value: "/" },
@@ -14,16 +12,6 @@ export const navItems = [
   { id: 4, name: "Resume", icon: ScrollText, value: "/resume" },
   { id: 5, name: "Contact", icon: CircleUserRound, value: "/contact" },
   { id: 6, name: "Sponsor", icon: Sponsor, value: "/sponsor" },
-];
-
-export const navSocialLinks = [
-  {
-    id: 1,
-    name: "Github",
-    icon: Github,
-    value: "https://github.com/JonasFocus",
-  },
-  { id: 2, name: "Krevo", icon: Globe, value: "https://krevo.io" },
 ];
 
 export const footerLinks = [

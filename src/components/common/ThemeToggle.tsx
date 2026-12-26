@@ -10,9 +10,9 @@ import { AnimatePresence, motion } from "motion/react";
 
 import { cn } from "@/lib/utils";
 
-export type ThemeVariant = "circle" | "circle-blur" | "rectangle" | "polygon";
+type ThemeVariant = "circle" | "circle-blur" | "rectangle" | "polygon";
 
-export type ThemeStart =
+type ThemeStart =
   | "center"
   | "top-left"
   | "top-right"
@@ -36,7 +36,7 @@ type AnimationResult = {
   css: string;
 };
 
-export const useThemeToggle = ({
+const useThemeToggle = ({
   variant = "circle",
   start = "center",
   blur = false,
@@ -309,7 +309,7 @@ const getTransformOrigin = (start: ThemeStart): string | undefined => {
   }
 };
 
-export const createAnimation = (
+const createAnimation = (
   variant: ThemeVariant,
   start: ThemeStart = "center",
   blur = false,

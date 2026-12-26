@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
 
 type Placement = "top" | "bottom" | "auto";
 
-export interface SocialCard {
+interface SocialCard {
   id: string;
   label: string;
   src: string;
@@ -34,7 +34,7 @@ export interface SocialCard {
   rotate?: number;
 }
 
-export interface SocialLiquidPreviewProps {
+interface SocialLiquidPreviewProps {
   placement?: Placement;
   children: ReactNode;
   className?: string;

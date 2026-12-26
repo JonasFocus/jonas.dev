@@ -48,10 +48,7 @@ const BlogCard = ({
       }`}
     >
       <div className="flex min-w-0 flex-col gap-1.5">
-        <time
-          dateTime={date}
-          className="text-xs text-neutral-500 sm:text-sm"
-        >
+        <time dateTime={date} className="text-xs text-neutral-500 sm:text-sm">
           {formattedDate}
         </time>
 

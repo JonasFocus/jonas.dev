@@ -13,48 +13,42 @@ import { NavigationProgress } from "@/components/common/NavigationProgress";
 import { PreloaderWrapper } from "@/components/common/PreloaderWrapper";
 import SwarmTrigger from "@/components/common/SwarmTrigger";
 import { archivo } from "@/config/font";
+import { ogImage, siteDescription, siteTitle, siteUrl } from "@/config/meta";
 import { AppProviders } from "@/providers/AppProviders";
 
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL || "https://www.jonasinfocus.com"),
+  metadataBase: new URL(siteUrl),
   alternates: {
-    canonical: "https://www.jonasinfocus.com",
+    canonical: "/",
   },
   title: {
-    default: "Jonas Bubela - Full Stack Web Developer",
+    default: siteTitle,
     template: "%s",
   },
-
-  description:
-    "Freelance software engineer in Austin, Texas. I build fast websites and custom web apps through Krevo, plus clinical software with ChartMe.",
-
+  description: siteDescription,
   openGraph: {
     type: "website",
-    url: "https://www.jonasinfocus.com/",
-    title: "Jonas Bubela - Full Stack Web Developer",
-    description:
-      "Freelance software engineer in Austin, Texas. I build fast websites and custom web apps through Krevo, plus clinical software with ChartMe.",
+    url: "/",
+    title: siteTitle,
+    description: siteDescription,
     siteName: "Jonas Bubela",
     images: [
       {
-        url: "https://www.jonasinfocus.com/meta/og-img.png",
+        url: ogImage,
         width: 1200,
         height: 630,
         alt: "Jonas Bubela Portfolio Preview",
       },
     ],
   },
-
   twitter: {
     card: "summary_large_image",
-    title: "Jonas Bubela - Full Stack Web Developer",
-    description:
-      "Freelance software engineer in Austin, Texas. I build fast websites and custom web apps through Krevo, plus clinical software with ChartMe.",
-    images: ["https://www.jonasinfocus.com/meta/og-img.png"],
+    title: siteTitle,
+    description: siteDescription,
+    images: [ogImage],
   },
-
   robots: {
     index: true,
     follow: true,
@@ -66,7 +60,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${archivo.className} h-full antialiased`}
-      suppressContentEditableWarning
       suppressHydrationWarning
     >
       <head>

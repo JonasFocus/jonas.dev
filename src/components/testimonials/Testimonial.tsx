@@ -2,7 +2,7 @@
 
 import { Mailbox } from "lucide-react";
 
-import { TestimonialWall } from "@/components/testimonial-wall-clean";
+import { TestimonialWall } from "@/components/testimonials/TestimonialWall";
 import { wallTestimonials } from "@/lib/testimonials";
 
 import { Container } from "../common/Container";

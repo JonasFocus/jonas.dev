@@ -1,12 +1,14 @@
+import { siteUrl } from "@/config/meta";
+
 export default function robots() {
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/admin", "/sponsor/claim"],
+        disallow: ["/api/", "/sponsor/claim"],
       },
     ],
-    sitemap: "https://www.jonasinfocus.com/sitemap.xml",
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

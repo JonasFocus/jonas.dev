@@ -5,13 +5,13 @@ import { useEffect, useId, useRef } from "react";
 import landPolygons from "@/lib/ditherEarth.json";
 import { cn } from "@/lib/utils";
 
-export type GlobeWidthPreset = "xl" | "2xl" | "3xl" | "5xl" | "7xl" | "full";
-export type Position = "fixed" | "absolute" | "relative";
+type GlobeWidthPreset = "xl" | "2xl" | "3xl" | "5xl" | "7xl" | "full";
+type Position = "fixed" | "absolute" | "relative";
 type ColorName = "deep" | "ocean" | "light" | "cloud" | "body";
 
 type LandPolygon = [number, number][][];
 
-export interface DitherGlobeProps {
+interface DitherGlobeProps {
   pixelSize?: number;
   orbitDuration?: number;
   size?: GlobeWidthPreset;

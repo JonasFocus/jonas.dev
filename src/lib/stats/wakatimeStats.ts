@@ -4,7 +4,7 @@ import type {
   WakaTimeHeartbeat,
 } from "@/types/wakatime";
 
-export function normalizeEditor(name?: string): string {
+function normalizeEditor(name?: string): string {
   if (!name) return "Cursor";
 
   const value = name.toLowerCase();

@@ -14,7 +14,7 @@ import {
 
 import { cn } from "@/lib/utils";
 
-export type SponsorRimLinkProps = LinkProps &
+type SponsorRimLinkProps = LinkProps &
   Omit<HTMLMotionProps<"a">, keyof LinkProps | "children"> & {
     scale?: number;
     heartColor?: string;
@@ -55,7 +55,7 @@ const SPONSOR_RIM = [
 
 const MotionLink = motion.create(Link);
 
-export const SponsorRimLink = ({
+const SponsorRimLink = ({
   scale,
   heartColor,
   className,
