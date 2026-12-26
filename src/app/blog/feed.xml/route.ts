@@ -1,6 +1,6 @@
-const SITE_URL = process.env.SITE_URL || "https://www.jonasinfocus.com";
-
+import { siteUrl } from "@/config/meta";
 import { getBlogs } from "@/lib/blog";
+
 function escapeXml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -14,7 +14,7 @@ export async function GET() {
   const posts = await getBlogs();
   const items = posts
     .map((post) => {
-      const url = `${SITE_URL.replace(/\/$/, "")}/blog/${post.slug}`;
+      const url = `${siteUrl}/blog/${post.slug}`;
 
       return `
     <item>
@@ -27,13 +27,11 @@ export async function GET() {
     })
     .join("\n");
 
-  const baseUrl = SITE_URL.replace(/\/$/, "");
-
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
     <title>Jonas Bubela | Notes</title>
-    <link>${escapeXml(baseUrl)}/blog</link>
+    <link>${escapeXml(siteUrl)}/blog</link>
     <description>Latest articles from my blog.</description>
     <language>en-us</language>
 ${items}

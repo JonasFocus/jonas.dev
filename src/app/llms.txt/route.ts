@@ -1,11 +1,11 @@
 import { heroConfig } from "@/config/hero";
-import { pageMetaData, siteConfig } from "@/config/meta";
+import { siteDescription, siteUrl } from "@/config/meta";
 import { getBlogs } from "@/lib/blog";
 import { getProjects } from "@/lib/projects";
 
 export async function GET() {
   const [projects, blogs] = await Promise.all([getProjects(), getBlogs()]);
-  const baseUrl = siteConfig.url;
+  const baseUrl = siteUrl;
 
   const profileLines = heroConfig.socialLinks.map((item) => {
     const label = item.name === "X-1" ? "X" : item.name;
@@ -28,7 +28,7 @@ export async function GET() {
 
   const body = `# ${heroConfig.name}
 
-> ${pageMetaData["/"].description}
+> ${siteDescription}
 
 ## About
 

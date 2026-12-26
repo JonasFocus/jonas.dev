@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 
 /*
  * Testimonial Wall (clean) – the landing-page wall of quotes, in a single self-contained file.
@@ -53,7 +59,13 @@ type ColState = {
   v: number;
   /** Height of one set, including its trailing gap – the wrap distance */
   h: number;
-  drag: null | { id: number; lastY: number; lastT: number; moved: number; captured: boolean };
+  drag: null | {
+    id: number;
+    lastY: number;
+    lastT: number;
+    moved: number;
+    captured: boolean;
+  };
   /** Pending nudge (px) to bring a focused card into view */
   seek: number;
 };
@@ -69,7 +81,8 @@ const clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n));
 /** First character of a word as a whole grapheme, so an emoji like 👩🏽‍💻 or an accent never splits */
 const firstChar = (word: string) =>
   (typeof Intl.Segmenter === "function"
-    ? new Intl.Segmenter().segment(word)[Symbol.iterator]().next().value?.segment
+    ? new Intl.Segmenter().segment(word)[Symbol.iterator]().next().value
+        ?.segment
     : Array.from(word)[0]) ?? "";
 
 /** Suffixes that are not a family name – "Christopher Montgomery III" reads "CM", not "CI" */
@@ -81,7 +94,8 @@ const initials = (name: string) => {
   // Words that start with a letter win, so "🦊 Fox" reads "F"
   const named = words.filter((w) => /^\p{L}/u.test(w));
   const list = named.length ? named : words;
-  const core = list.length > 1 ? list.filter((w, i) => i === 0 || !SUFFIX.test(w)) : list;
+  const core =
+    list.length > 1 ? list.filter((w, i) => i === 0 || !SUFFIX.test(w)) : list;
   const picked = core.length > 1 ? [core[0], core[core.length - 1]] : core;
   return picked.map((p) => firstChar(p).toUpperCase()).join("") || "?";
 };
@@ -89,7 +103,9 @@ const initials = (name: string) => {
 /** Shows the full text as a tooltip, but only when it is cut off */
 const showFull = (e: React.PointerEvent<HTMLElement>) => {
   const el = e.currentTarget;
-  const cut = el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;
+  const cut =
+    el.scrollWidth > el.clientWidth + 1 ||
+    el.scrollHeight > el.clientHeight + 1;
   el.title = cut ? (el.textContent ?? "") : "";
 };
 
@@ -109,14 +125,18 @@ function Avatar({ src, name }: { src?: string; name: string }) {
       onError={() => setBroken(src)}
     />
   ) : (
-    <span className="ui-twc__avatar ui-twc__avatar--initials" aria-hidden="true">
+    <span
+      className="ui-twc__avatar ui-twc__avatar--initials"
+      aria-hidden="true"
+    >
       {initials(name)}
     </span>
   );
 }
 
 /** Container width → column count; matches the container queries in the styles */
-const fit = (width: number, max: number) => Math.min(max, width >= 740 ? 3 : width >= 480 ? 2 : 1);
+const fit = (width: number, max: number) =>
+  Math.min(max, width >= 740 ? 3 : width >= 480 ? 2 : 1);
 
 export function TestimonialWall({
   items,
@@ -141,7 +161,9 @@ export function TestimonialWall({
   const [reduced, setReduced] = useState(false);
 
   // Deal the quotes into columns: 1, 2, 3, 1, 2, 3 … so short and long ones mix in every column
-  const dealt: Testimonial[][] = Array.from({ length: count }, (_, c) => items.filter((_, i) => i % count === c));
+  const dealt: Testimonial[][] = Array.from({ length: count }, (_, c) =>
+    items.filter((_, i) => i % count === c),
+  );
 
   // Latest props for the loop without restarting it
   const live = useRef({ speed, pauseOnHover, count });
@@ -177,9 +199,16 @@ export function TestimonialWall({
         const col = cols.current[i];
         if (!set || !col) return 2;
         // Layout px, not screen px – a CSS zoom or scale on an ancestor must not skew the wrap distance
-        const scale = col.getBoundingClientRect().height / (col.offsetHeight || 1) || 1;
+        const scale =
+          col.getBoundingClientRect().height / (col.offsetHeight || 1) || 1;
         const h = set.getBoundingClientRect().height / scale;
-        const s = (state.current[i] ??= { y: h * (START[i] ?? 0), v: 0, h, drag: null, seek: 0 });
+        const s = (state.current[i] ??= {
+          y: h * (START[i] ?? 0),
+          v: 0,
+          h,
+          drag: null,
+          seek: 0,
+        });
         // Keep the same spot within the set when its height changes (fewer columns, font load)
         if (s.h > 0 && h > 0 && s.h !== h) s.y = (s.y / s.h) * h;
         s.h = h;
@@ -191,11 +220,19 @@ export function TestimonialWall({
         return h > 0 ? Math.min(12, Math.ceil(col.clientHeight / h) + 1) : 2;
       });
       state.current.length = dealt.length;
-      setCopies((prev) => (prev.length === next.length && prev.every((c, i) => c === next[i]) ? prev : next));
+      setCopies((prev) =>
+        prev.length === next.length && prev.every((c, i) => c === next[i])
+          ? prev
+          : next,
+      );
     };
     measure();
     const ro = new ResizeObserver(measure);
-    for (const el of [...sets.current.slice(0, count), ...cols.current.slice(0, count)]) if (el) ro.observe(el);
+    for (const el of [
+      ...sets.current.slice(0, count),
+      ...cols.current.slice(0, count),
+    ])
+      if (el) ro.observe(el);
     return () => ro.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduced, count, items]);
@@ -217,7 +254,10 @@ export function TestimonialWall({
         const track = tracks.current[i];
         if (!s || !track || s.h <= 0) continue;
         const pace = count === 1 ? 1 : PACE[i % 3]!;
-        const stopped = hold.current[i] || focus.current[i] || (pauseOnHover && hover.current[i]);
+        const stopped =
+          hold.current[i] ||
+          focus.current[i] ||
+          (pauseOnHover && hover.current[i]);
         if (!s.drag) {
           const target = stopped ? 0 : speed * pace;
           // A fling coasts out; slowing down for hover is a little quicker than winding back up
@@ -256,69 +296,89 @@ export function TestimonialWall({
 
   /* ---------- Drag (mouse, pen) and press-and-hold (touch) ---------- */
 
-  const onPointerDown = (i: number) => (e: React.PointerEvent<HTMLDivElement>) => {
-    const s = state.current[i];
-    if (!s) return;
-    // Touch: the page keeps scrolling natively, a finger resting on a column just holds it still
-    if (e.pointerType === "touch") {
-      hold.current[i] = true;
-      return;
-    }
-    if (e.button !== 0) return;
-    s.drag = { id: e.pointerId, lastY: e.clientY, lastT: e.timeStamp, moved: 0, captured: false };
-    s.v = 0;
-  };
-
-  const onPointerMove = (i: number) => (e: React.PointerEvent<HTMLDivElement>) => {
-    const s = state.current[i];
-    const d = s?.drag;
-    if (!s || !d || d.id !== e.pointerId) return;
-    const col = e.currentTarget;
-    const scale = col.getBoundingClientRect().height / (col.offsetHeight || 1) || 1;
-    const dy = (e.clientY - d.lastY) / scale;
-    const dt = Math.max(1, e.timeStamp - d.lastT) / 1000;
-    d.moved += Math.abs(dy);
-    // Capture only once it is clearly a drag, so a plain click still focuses a card or follows a link
-    if (!d.captured && d.moved > 4) {
-      d.captured = true;
-      col.setPointerCapture(e.pointerId);
-      col.setAttribute("data-dragging", "");
-    }
-    s.y -= dy;
-    // Smoothed release velocity in px/s
-    s.v = s.v * 0.6 + (-dy / dt) * 0.4;
-    d.lastY = e.clientY;
-    d.lastT = e.timeStamp;
-  };
-
-  const onPointerUp = (i: number) => (e: React.PointerEvent<HTMLDivElement>) => {
-    hold.current[i] = false;
-    const s = state.current[i];
-    const d = s?.drag;
-    if (!s || !d || d.id !== e.pointerId) return;
-    // A pause before letting go means no fling
-    if (e.timeStamp - d.lastT > 80) s.v = 0;
-    s.v = clamp(s.v, -2400, 2400);
-    s.drag = null;
-    e.currentTarget.removeAttribute("data-dragging");
-    if (d.captured) {
-      // Swallow the click that ends a drag, so a link inside a quote doesn't open
-      const col = e.currentTarget;
-      const stop = (ev: MouseEvent) => {
-        ev.preventDefault();
-        ev.stopPropagation();
+  const onPointerDown =
+    (i: number) => (e: React.PointerEvent<HTMLDivElement>) => {
+      const s = state.current[i];
+      if (!s) return;
+      // Touch: the page keeps scrolling natively, a finger resting on a column just holds it still
+      if (e.pointerType === "touch") {
+        hold.current[i] = true;
+        return;
+      }
+      if (e.button !== 0) return;
+      s.drag = {
+        id: e.pointerId,
+        lastY: e.clientY,
+        lastT: e.timeStamp,
+        moved: 0,
+        captured: false,
       };
-      col.addEventListener("click", stop, { capture: true, once: true });
-      setTimeout(() => col.removeEventListener("click", stop, { capture: true }), 0);
-    }
-  };
+      s.v = 0;
+    };
+
+  const onPointerMove =
+    (i: number) => (e: React.PointerEvent<HTMLDivElement>) => {
+      const s = state.current[i];
+      const d = s?.drag;
+      if (!s || !d || d.id !== e.pointerId) return;
+      const col = e.currentTarget;
+      const scale =
+        col.getBoundingClientRect().height / (col.offsetHeight || 1) || 1;
+      const dy = (e.clientY - d.lastY) / scale;
+      const dt = Math.max(1, e.timeStamp - d.lastT) / 1000;
+      d.moved += Math.abs(dy);
+      // Capture only once it is clearly a drag, so a plain click still focuses a card or follows a link
+      if (!d.captured && d.moved > 4) {
+        d.captured = true;
+        col.setPointerCapture(e.pointerId);
+        col.setAttribute("data-dragging", "");
+      }
+      s.y -= dy;
+      // Smoothed release velocity in px/s
+      s.v = s.v * 0.6 + (-dy / dt) * 0.4;
+      d.lastY = e.clientY;
+      d.lastT = e.timeStamp;
+    };
+
+  const onPointerUp =
+    (i: number) => (e: React.PointerEvent<HTMLDivElement>) => {
+      hold.current[i] = false;
+      const s = state.current[i];
+      const d = s?.drag;
+      if (!s || !d || d.id !== e.pointerId) return;
+      // A pause before letting go means no fling
+      if (e.timeStamp - d.lastT > 80) s.v = 0;
+      s.v = clamp(s.v, -2400, 2400);
+      s.drag = null;
+      e.currentTarget.removeAttribute("data-dragging");
+      if (d.captured) {
+        // Swallow the click that ends a drag, so a link inside a quote doesn't open
+        const col = e.currentTarget;
+        const stop = (ev: MouseEvent) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+        };
+        col.addEventListener("click", stop, { capture: true, once: true });
+        setTimeout(
+          () => col.removeEventListener("click", stop, { capture: true }),
+          0,
+        );
+      }
+    };
 
   /* ---------- Keyboard: a focused card stops its column and is nudged into view ---------- */
 
   const onFocusCard = (i: number) => (e: React.FocusEvent<HTMLElement>) => {
     const s = state.current[i];
     const col = cols.current[i];
-    if (reduced || !s || !col || s.h <= 0 || !e.currentTarget.matches(":focus-visible")) return;
+    if (
+      reduced ||
+      !s ||
+      !col ||
+      s.h <= 0 ||
+      !e.currentTarget.matches(":focus-visible")
+    )
+      return;
     // Layout units: the card's place in its set, the column's height
     const li = e.currentTarget.parentElement as HTMLElement;
     const top = li.offsetTop;
@@ -328,7 +388,9 @@ export function TestimonialWall({
     // Only the real set is focusable; pick the wrap (one set up, here or one down) that is closest, so the
     // nudge is short – every copy looks the same, so the switch is invisible
     s.y = [s.y - s.h, s.y, s.y + s.h].reduce((best, y) =>
-      Math.abs(top - y - viewH / 2) < Math.abs(top - best - viewH / 2) ? y : best,
+      Math.abs(top - y - viewH / 2) < Math.abs(top - best - viewH / 2)
+        ? y
+        : best,
     );
     const at = top - s.y;
     if (h > viewH - pad * 2 || at < pad) s.seek = at - pad;
@@ -336,9 +398,16 @@ export function TestimonialWall({
     else s.seek = 0;
   };
 
-  const card = (t: Testimonial, i: number, interactive: boolean, key: string) => {
+  const card = (
+    t: Testimonial,
+    i: number,
+    interactive: boolean,
+    key: string,
+  ) => {
     // The dot stays with the role, so a wrap starts cleanly with the company
-    const meta = [t.role?.trim(), t.company?.trim()].filter(Boolean).join("\u00a0· ");
+    const meta = [t.role?.trim(), t.company?.trim()]
+      .filter(Boolean)
+      .join("\u00a0· ");
     const stars = t.rating ? clamp(Math.round(t.rating), 1, 5) : 0;
     return (
       <li key={key} className="ui-twc__item">
@@ -348,9 +417,18 @@ export function TestimonialWall({
           onFocus={interactive ? onFocusCard(i) : undefined}
         >
           {stars && Number.isFinite(stars) ? (
-            <div className="ui-twc__stars" role="img" aria-label={`Rated ${stars} out of 5`}>
+            <div
+              className="ui-twc__stars"
+              role="img"
+              aria-label={`Rated ${stars} out of 5`}
+            >
               {Array.from({ length: 5 }, (_, n) => (
-                <svg key={n} viewBox="0 0 16 16" aria-hidden="true" data-on={n < stars || undefined}>
+                <svg
+                  key={n}
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                  data-on={n < stars || undefined}
+                >
                   <path d="M8 1.6l1.9 3.95 4.35.6-3.17 3.03.78 4.32L8 11.43 4.14 13.5l.78-4.32L1.75 6.15l4.35-.6L8 1.6z" />
                 </svg>
               ))}
@@ -358,22 +436,50 @@ export function TestimonialWall({
           ) : null}
           {t.quote.trim() && (
             <blockquote className="ui-twc__quote">
-              <p dir="auto" onPointerEnter={showFull}>{t.quote.trim()}</p>
+              <p dir="auto" onPointerEnter={showFull}>
+                {t.quote.trim()}
+              </p>
             </blockquote>
           )}
           <figcaption className="ui-twc__who">
             <Avatar src={t.avatar} name={t.name} />
             <span className="ui-twc__id">
               <span className="ui-twc__name">
-                <span className="ui-twc__name-text" dir="auto" onPointerEnter={showFull}>{t.name.trim()}</span>
+                <span
+                  className="ui-twc__name-text"
+                  dir="auto"
+                  onPointerEnter={showFull}
+                >
+                  {t.name.trim()}
+                </span>
                 {t.verified ? (
-                  <svg className="ui-twc__verified" viewBox="0 0 16 16" role="img" aria-label="Verified customer">
+                  <svg
+                    className="ui-twc__verified"
+                    viewBox="0 0 16 16"
+                    role="img"
+                    aria-label="Verified customer"
+                  >
                     <circle cx="8" cy="8" r="7" />
-                    <path d="M5.2 8.1l1.9 1.9 3.7-3.8" fill="none" stroke="var(--ui-twc-card)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                    <path
+                      d="M5.2 8.1l1.9 1.9 3.7-3.8"
+                      fill="none"
+                      stroke="var(--ui-twc-card)"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                 ) : null}
               </span>
-              {meta ? <span className="ui-twc__meta" dir="auto" onPointerEnter={showFull}>{meta}</span> : null}
+              {meta ? (
+                <span
+                  className="ui-twc__meta"
+                  dir="auto"
+                  onPointerEnter={showFull}
+                >
+                  {meta}
+                </span>
+              ) : null}
             </span>
           </figcaption>
         </figure>
@@ -399,70 +505,78 @@ export function TestimonialWall({
         data-empty={items.length === 0 || undefined}
       >
         {items.length === 0 && <p className="ui-twc__empty">No quotes yet</p>}
-        {items.length > 0 && dealt.map((list, i) =>
-          reduced ? (
-            // Reduced motion: a calm, static masonry – every quote once, nothing moves
-            <div key={i} className="ui-twc__col">
-              <ul className="ui-twc__set">{list.map((t, n) => card(t, i, true, String(n)))}</ul>
-            </div>
-          ) : (
-            <div
-              key={i}
-              ref={(n) => {
-                cols.current[i] = n;
-              }}
-              className="ui-twc__col"
-              onPointerEnter={(e) => {
-                if (e.pointerType !== "touch") hover.current[i] = true;
-              }}
-              onPointerLeave={() => (hover.current[i] = false)}
-              onPointerDown={onPointerDown(i)}
-              onPointerMove={onPointerMove(i)}
-              onPointerUp={onPointerUp(i)}
-              onPointerCancel={onPointerUp(i)}
-              // Keyboard focus stops the column; a mouse click that focuses a card does not
-              onFocus={(e) => (focus.current[i] = e.target.matches(":focus-visible"))}
-              onBlur={(e) => {
-                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) focus.current[i] = false;
-              }}
-            >
-              <div
-                ref={(n) => {
-                  tracks.current[i] = n;
-                }}
-                className="ui-twc__track"
-              >
-                {/* One copy above the real set and enough below it, so a nudge or a wrap never shows a gap */}
-                {Array.from({ length: 1 + Math.max(2, copies[i] ?? 2) }, (_, c) => {
-                  const real = c === 1;
-                  return (
-                    <ul
-                      key={real ? "real" : c}
-                      ref={
-                        real
-                          ? (n) => {
-                              sets.current[i] = n;
-                            }
-                          : undefined
-                      }
-                      className="ui-twc__set"
-                      // Only the real set is read out and reachable by Tab; the copies are decoration
-                      aria-hidden={!real || undefined}
-                      inert={!real || undefined}
-                    >
-                      {list.map((t, n) => card(t, i, real, `${c}-${n}`))}
-                    </ul>
-                  );
-                })}
+        {items.length > 0 &&
+          dealt.map((list, i) =>
+            reduced ? (
+              // Reduced motion: a calm, static masonry – every quote once, nothing moves
+              <div key={i} className="ui-twc__col">
+                <ul className="ui-twc__set">
+                  {list.map((t, n) => card(t, i, true, String(n)))}
+                </ul>
               </div>
-            </div>
-          ),
-        )}
+            ) : (
+              <div
+                key={i}
+                ref={(n) => {
+                  cols.current[i] = n;
+                }}
+                className="ui-twc__col"
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== "touch") hover.current[i] = true;
+                }}
+                onPointerLeave={() => (hover.current[i] = false)}
+                onPointerDown={onPointerDown(i)}
+                onPointerMove={onPointerMove(i)}
+                onPointerUp={onPointerUp(i)}
+                onPointerCancel={onPointerUp(i)}
+                // Keyboard focus stops the column; a mouse click that focuses a card does not
+                onFocus={(e) =>
+                  (focus.current[i] = e.target.matches(":focus-visible"))
+                }
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null))
+                    focus.current[i] = false;
+                }}
+              >
+                <div
+                  ref={(n) => {
+                    tracks.current[i] = n;
+                  }}
+                  className="ui-twc__track"
+                >
+                  {/* One copy above the real set and enough below it, so a nudge or a wrap never shows a gap */}
+                  {Array.from(
+                    { length: 1 + Math.max(2, copies[i] ?? 2) },
+                    (_, c) => {
+                      const real = c === 1;
+                      return (
+                        <ul
+                          key={real ? "real" : c}
+                          ref={
+                            real
+                              ? (n) => {
+                                  sets.current[i] = n;
+                                }
+                              : undefined
+                          }
+                          className="ui-twc__set"
+                          // Only the real set is read out and reachable by Tab; the copies are decoration
+                          aria-hidden={!real || undefined}
+                          inert={!real || undefined}
+                        >
+                          {list.map((t, n) => card(t, i, real, `${c}-${n}`))}
+                        </ul>
+                      );
+                    },
+                  )}
+                </div>
+              </div>
+            ),
+          )}
       </div>
     </>
   );
 }
-
 
 /* ---------- Styles ---------- */
 

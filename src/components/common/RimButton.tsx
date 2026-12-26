@@ -20,11 +20,6 @@ interface RimBaseProps {
   scale?: number;
 }
 
-export interface RimButtonProps
-  extends Omit<HTMLMotionProps<"button">, "children">, RimBaseProps {
-  children?: ReactNode;
-}
-
 export type RimLinkProps = LinkProps &
   Omit<HTMLMotionProps<"a">, keyof LinkProps | "children"> &
   RimBaseProps & {
@@ -120,33 +115,6 @@ const MotionArrow = ({ still }: { still: boolean }) => (
 
 const MotionLink = motion.create(Link);
 
-export const RimButton = ({
-  withArrow = false,
-  accent,
-  scale,
-  disabled = false,
-  type = "button",
-  className,
-  style,
-  children,
-  ...props
-}: RimButtonProps) => {
-  const { still, props: rim } = useRim({
-    accent,
-    scale,
-    className,
-    style: style as MotionStyle | undefined,
-    disabled,
-  });
-
-  return (
-    <motion.button type={type} disabled={disabled} {...rim} {...props}>
-      {children}
-      {withArrow && <MotionArrow still={still} />}
-    </motion.button>
-  );
-};
-
 export const RimLink = ({
   withArrow = true,
   accent,
@@ -171,7 +139,4 @@ export const RimLink = ({
   );
 };
 
-RimButton.displayName = "RimButton";
 RimLink.displayName = "RimLink";
-
-export default RimButton;

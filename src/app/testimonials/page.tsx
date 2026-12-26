@@ -2,13 +2,14 @@ import { Container } from "@/components/common/Container";
 import { Heading } from "@/components/common/Heading";
 import { Reveal } from "@/components/common/Reveal";
 import { SubHeading } from "@/components/common/SubHeading";
-import { TestimonialWall } from "@/components/testimonial-wall-clean";
+import { TestimonialWall } from "@/components/testimonials/TestimonialWall";
 import { Separator } from "@/components/ui/separator";
 import { wallTestimonials } from "@/lib/testimonials";
 
 export const metadata = {
   title: "Testimonials",
-  description: "What business owners in Victoria and Austin, TX say about working with Jonas.",
+  description:
+    "What business owners in Victoria and Austin, TX say about working with Jonas.",
 };
 
 export default function Page() {

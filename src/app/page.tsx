@@ -12,7 +12,7 @@ import { Tools } from "@/components/home/Tools";
 import { SponsorsCard } from "@/components/sponsors/SponsorsCard";
 import { Testimonial } from "@/components/testimonials/Testimonial";
 import { heroConfig } from "@/config/hero";
-import { pageMetaData, siteConfig } from "@/config/meta";
+import { siteDescription, siteUrl } from "@/config/meta";
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -20,8 +20,8 @@ const personJsonLd = {
   name: heroConfig.name,
   jobTitle: "Full-Stack Developer",
   homeLocation: { "@type": "City", name: "Austin, TX" },
-  url: siteConfig.url,
-  description: pageMetaData["/"].description,
+  url: siteUrl,
+  description: siteDescription,
   sameAs: heroConfig.socialLinks
     .filter((item) => item.value.startsWith("https://"))
     .map((item) => item.value),

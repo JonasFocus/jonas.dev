@@ -1,14 +1,4 @@
-import type { Testimonial as WallTestimonial } from "@/components/testimonial-wall-clean";
-
-export type Testimonial = {
-  id: number;
-  name: string;
-  role: string;
-  text: string;
-  avatar?: string;
-  seed?: string;
-  link?: string;
-};
+import type { Testimonial as WallTestimonial } from "@/components/testimonials/TestimonialWall";
 
 export const wallTestimonials: WallTestimonial[] = [
   {
@@ -93,10 +83,3 @@ export const wallTestimonials: WallTestimonial[] = [
     verified: true,
   },
 ];
-
-export const testimonials: Testimonial[] = wallTestimonials.map((item, i) => ({
-  id: i + 1,
-  name: item.name,
-  role: [item.role, item.company].filter(Boolean).join(" · "),
-  text: item.quote,
-}));

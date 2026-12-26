@@ -6,11 +6,6 @@ export const githubConfig = {
   blockMargin: 3,
   fontSize: 12,
   maxLevel: 4,
-  // theme: {
-  //   light: ["#ebedf0", "#bcd9ff", "#7ab6ff", "#4b9bff", "#1f6fe0"],
-  //   dark: ["#1c1f24", "#1e3a5f", "#2563b0", "#3b82f6", "#4b9bff"],
-  // },
-
   months: [
     "Jan",
     "Feb",

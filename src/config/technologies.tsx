@@ -18,7 +18,7 @@ import { TailwindCss } from "@/svgs/technologies/TailwindCss";
 import { TypeScript } from "@/svgs/technologies/TypeScript";
 import type { StacksProps } from "@/types/projects";
 
-export const technologies: StacksProps[] = [
+const technologies: StacksProps[] = [
   {
     name: "Swift",
     Icon: (

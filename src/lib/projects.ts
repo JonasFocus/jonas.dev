@@ -10,7 +10,7 @@ import type { Project as ProjectCardData } from "@/types/projects";
 
 const PROJECTS_DIR = path.join(process.cwd(), "src/data/projects");
 
-export type ProjectDetails = {
+type ProjectDetails = {
   slug: string;
   title: string;
   shortTitle: string;

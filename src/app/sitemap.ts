@@ -1,8 +1,9 @@
-import { getProjects } from "@/lib/projects";
+import { siteUrl } from "@/config/meta";
 import { getBlogs } from "@/lib/blog";
+import { getProjects } from "@/lib/projects";
+
 export default async function sitemap() {
   const [projects, posts] = await Promise.all([getProjects(), getBlogs()]);
-  const baseUrl = "https://www.jonasinfocus.com";
 
   const routes = [
     "",
@@ -19,7 +20,7 @@ export default async function sitemap() {
   ];
 
   return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
+    url: `${siteUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: "weekly",
     priority: route === "" ? 1 : 0.8,

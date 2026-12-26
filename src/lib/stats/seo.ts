@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 
-const SITE_URL = (
-  process.env.SITE_URL || "https://www.jonasinfocus.com"
-).replace(/\/+$/, "");
+import { siteUrl } from "@/config/meta";
 
 type ContentMetadata = {
   title: string;
@@ -15,7 +13,7 @@ type ContentMetadata = {
 };
 
 function absoluteUrl(path: string) {
-  return new URL(path, `${SITE_URL}/`).toString();
+  return new URL(path, `${siteUrl}/`).toString();
 }
 
 export function generateContentMetadata({

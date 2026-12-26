@@ -1,4 +1,4 @@
-export type WakaTimeStatus = "online" | "offline";
+type WakaTimeStatus = "online" | "offline";
 
 export type WakaTimeData = {
   status: WakaTimeStatus;
@@ -13,7 +13,7 @@ export type WakaTimeHeartbeat = {
   editor?: string;
 };
 
-export type WakaTimeSummary = {
+type WakaTimeSummary = {
   grand_total?: {
     text?: string;
     total_seconds?: number;
